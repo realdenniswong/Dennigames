@@ -22,7 +22,7 @@
     ready = true;
     showStatus(
       navigator.onLine ? "Ready offline" : "Playing offline",
-      "All games are saved on this device. You can play without internet.",
+      "All games saved on this device.",
       "ready"
     );
   }
@@ -77,7 +77,7 @@
     if (!ready) {
       showStatus(
         "Saving games…",
-        "Keep this page open until all games are ready for offline play.",
+        "Keep this page open while games download.",
         "downloading"
       );
     }

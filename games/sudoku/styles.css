@@ -203,10 +203,23 @@ label {
   display: grid;
   gap: 16px;
   width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: auto;
+}
+
+.side-panel > .share-score-button {
+  order: 7;
 }
 
 .side-panel .screen-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: stretch;
+}
+
+.side-panel .screen-controls .select-control {
+  grid-column: 1 / -1;
 }
 
 .side-panel .screen-controls > * {
@@ -594,15 +607,29 @@ label {
   }
 
   .sudoku-board {
-    width: min(360px, calc(100dvh - 81px), calc(48vw - 12px));
+    width: min(360px, calc(100dvh - 100px), calc(48vw - 12px));
   }
 
   .side-panel {
+    display: grid;
+    order: 0;
     gap: 8px;
     overflow: auto;
     max-height: 100%;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .board-panel {
+    order: 0;
+  }
+
+  .side-panel .screen-controls,
+  .side-panel .stat-grid,
+  .side-panel .number-pad,
+  .side-panel .control-row,
+  .side-panel .game-message {
+    order: 0;
   }
 
   .screen-controls {

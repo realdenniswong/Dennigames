@@ -790,11 +790,9 @@ body[data-fixed-mode="math"] .prompt-kicker {
 .math-question-row strong {
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
   font-size: clamp(1rem, 2.6vw, 1.45rem);
   line-height: 1.05;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .math-question-row.active {
@@ -1394,7 +1392,7 @@ body[data-fixed-mode="math"] .prompt-kicker {
   }
 
   body[data-fixed-mode="math"] .game-layout.brain-screen {
-    grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+    grid-template-columns: minmax(150px, 180px) minmax(0, 1fr);
   }
 
   body[data-fixed-mode="reaction"] .game-layout.brain-screen {
@@ -1439,6 +1437,21 @@ body[data-fixed-mode="math"] .prompt-kicker {
     grid-template-columns: minmax(0, 1fr) minmax(224px, 0.85fr);
     grid-template-rows: minmax(0, 1fr);
     gap: 6px;
+  }
+
+  /* A single question column keeps complete equations readable beside the pad. */
+  body[data-fixed-mode="math"] .math-question-list {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(48px, 1.4fr) repeat(4, minmax(32px, 1fr));
+  }
+
+  body[data-fixed-mode="math"] .math-question-row:nth-child(n) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  body[data-fixed-mode="math"] .math-question-row.active {
+    grid-row: 1;
   }
 
   body[data-fixed-mode="math"] .prompt-card {
