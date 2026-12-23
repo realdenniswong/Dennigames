@@ -1,0 +1,217 @@
+:root{color-scheme:dark;--bg:#10131a;--panel:#191e28;--line:#30394a;--mid:#a2adc0;--accent:#b9ff64;font-family:system-ui,-apple-system,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 5%,#242a3b 0,transparent 43%),var(--bg);color:#f5f7fb}main{max-width:1400px;margin:auto;padding: max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));min-height:100dvh;display:flex;flex-direction:column;gap:12px}header,.track,.kit-top,.hud,.kit-foot,footer,.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.mark{font-size:38px;color:var(--accent);line-height:1}h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:.16em;font-weight:850}small,.eyebrow{font-size:12px;letter-spacing:.1em;color:var(--mid);font-weight:650}.head-actions,.transport{display:flex;gap:7px;align-items:center}button,select{font:inherit;font-size:14px;color:#f5f7fb;background:#242b39;border:1px solid #414b5c;border-radius:9px;padding:10px 13px;cursor:pointer;touch-action:manipulation;font-weight:650}button:active{filter:brightness(1.35)}button:focus-visible,a:focus-visible{outline:2px solid var(--accent)}button:disabled{opacity:.4}button.primary{color:#101712;background:var(--accent);border-color:var(--accent);min-width:95px}.track{background:var(--panel);padding:12px 16px;border:1px solid var(--line);border-radius:13px;flex-wrap:wrap}.track-info{min-width:140px;flex:1}.track h2{font-size:23px;line-height:1.12;margin:3px 0}#artist{font-size:14px;color:var(--mid)}#tracks{max-width:220px}.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;flex:1;min-height:400px}.stage,.kit-panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;min-width:0}.hud{padding:0 5px 12px}.hud>div{display:flex;flex-direction:column;gap:3px}.hud>div:last-child{text-align:right}.hud strong{font-variant-numeric:tabular-nums;font-size:25px;line-height:1}.combo strong{color:var(--accent)}.chart{position:relative;flex:1;min-height:200px;background:#10141d;border:1px solid #343d4e;border-radius:10px 10px 0 0;overflow:hidden}canvas{display:block;width:100%;height:100%;position:absolute;inset:0}#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;background:#10141db8;pointer-events:none}#overlay strong{font-size:25px}#overlay span{max-width:250px;color:var(--mid);font-size:14px}#overlay[hidden]{display:none}.lane-labels{display:grid;grid-template-columns:repeat(10,1fr);text-align:center;gap:1px}.lane-labels span{font-size:10px;font-weight:800;padding:6px 0;background:#222a38;border-top:2px solid var(--c)}.progress{height:4px;background:#30394a;margin-top:9px;border-radius:5px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);width:0}.kit-top h3{font-size:20px}.kit{position:relative;flex:1;min-height:310px;margin:8px 0;touch-action:none;user-select:none;-webkit-user-select:none}.drum{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%);border:3px solid #8192a8;border-radius:50%;background:radial-gradient(ellipse at 35% 24%,#566b81,#26364a 68%,#14202e);box-shadow:0 5px 0 #0d1119,inset 0 0 0 4px #172335;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:0;color:#e8eff9;touch-action:none;-webkit-tap-highlight-color:transparent;overflow:hidden;isolation:isolate}.drum.cymbal{border-color:#c8a65f;background:repeating-radial-gradient(ellipse at center,#bfa05b 0px,#bfa05b 4px,#a98b49 5px,#c4a660 6px);color:#1c1b16;box-shadow:0 5px #735d30,inset 0 0 0 3px #d3b570}.drum.pedal{border-radius:15px;background:linear-gradient(130deg,#344358,#172231);border-color:#708ca6}.drum b{font-size:clamp(10px,1.6vw,17px);line-height:1.15;text-shadow:0 1px 1px #0005}.drum small{color:inherit;font-size:11px;opacity:.85}.drum.hit{filter:brightness(1.45);box-shadow:0 0 17px var(--c),inset 0 0 0 4px var(--c);border-color:var(--c)}.kit.pads{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:7px}.kit.pads .drum{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none;border-radius:12px;box-shadow:none;background:linear-gradient(145deg,#283547,#18222e);color:white;border:2px solid var(--c)}.kit-foot{font-size:14px;color:var(--mid)}#judgement{color:var(--accent);font-weight:800}footer{font-size:13px;color:var(--mid)}footer button{font-size:12px;padding:6px;background:none;border:0;color:var(--mid)}dialog{max-width:min(92vw,540px);width:100%;background:#1c2430;border:1px solid #566276;border-radius:16px;color:#f8fafc;padding:20px;max-height:90dvh;overflow:auto}dialog::backdrop{background:#000a}dialog form{display:flex;flex-direction:column;gap:15px}dialog label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}input[type=range]{width:100%;accent-color:var(--accent)}.help,#cal-message{font-size:14px;color:var(--mid)}#mapping{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}#mapping label{align-items:center;font-size:14px}#mapping input{width:56px;font:inherit;text-align:center;background:#10141d;color:white;border:1px solid #536177;border-radius:6px;padding:6px}a{color:var(--accent)}
+@media(max-width:700px) and (orientation:portrait){main{gap:8px}.game{grid-template-columns:1fr;grid-template-rows:minmax(240px,42dvh) minmax(280px,38dvh);min-height:0}.kit{min-height:0}.stage,.kit-panel{padding:9px}.track{gap:8px;padding:10px}.track h2{font-size:19px}#tracks{max-width:130px}.transport{width:100%;justify-content:space-between}.transport button{flex:1}.head-actions button{padding:8px}.drum b{font-size:12px}}
+@media(orientation:landscape) and (max-height:570px){main{padding-top:6px;padding-bottom:6px;gap:6px;min-height:100dvh;height:100dvh}header{height:33px}h1{font-size:15px}.mark{font-size:25px}.brand small{font-size:10px}.head-actions button,.transport button,#tracks{padding:6px 9px;font-size:12px}.track{padding:5px 10px;flex-wrap:nowrap}.track h2{font-size:17px}.track .eyebrow{display:none}#artist{font-size:11px}.game{min-height:0;flex:1;gap:7px}.stage,.kit-panel{padding:7px}.hud{padding-bottom:5px}.hud strong{font-size:19px}.hud small{font-size:10px}.chart{min-height:0}.kit{min-height:0;margin:3px 0}.kit-top h3{font-size:14px}.kit-top .eyebrow{font-size:10px}.kit-top button{padding:5px}.kit-foot{font-size:11px}.drum b{font-size:12px}.drum small{font-size:10px}.lane-labels span{padding:3px 0}footer{font-size:11px;min-height:14px}footer button{padding:0}}
+
+/* Each drum head and its matching scrolling note use the same lane color. */
+.drum,.drum.cymbal,.drum.pedal,.kit.pads .drum{
+  background-color:var(--c);
+  background-image:none;
+  border-color:var(--c);
+  color:#101722;
+  box-shadow:0 5px 0 #0d1119,inset 0 0 0 3px #0002;
+}
+.drum b,.drum small{color:inherit;text-shadow:none;opacity:1}
+.drum.hit,.drum.cymbal.hit,.drum.pedal.hit,.kit.pads .drum.hit{
+  filter:brightness(1.22);
+  box-shadow:0 0 20px var(--c),inset 0 0 0 3px #fff;
+}
+
+/* Idle color remains visible. Only the glow changes on hit. */
+#kit button.drum[data-lane]{background:var(--c) !important;color:#10131a !important;border:2px solid var(--c) !important;box-shadow:inset 0 0 0 3px #0003,0 4px 0 #080b12;}
+#kit button.drum[data-lane].hit{background:var(--c) !important;filter:brightness(1.25);box-shadow:inset 0 0 0 3px #fff,0 0 18px var(--c);}
+#kit button.drum b,#kit button.drum small{color:#10131a !important;text-shadow:none;opacity:1;}
+
+.kit-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#kick-assist[aria-pressed="true"]{background:#b46cff;color:#10131a;border-color:#b46cff}
+#kick-assist[aria-pressed="true"]:disabled{opacity:1}
+#kit.kick-assisted button[data-lane="5"]{opacity:.68}
+#kit.kick-assisted button[data-lane="5"] small::after{content:" · AUTO"}
+@media(orientation:landscape) and (max-height:570px){.kit-actions{gap:4px}#kick-assist{font-size:11px;padding:5px 6px;white-space:nowrap}}
+
+/* Wide mode: note columns and touch pads share precisely the same width. */
+#mobile-stop{display:none}
+#wide[aria-pressed=true]{background:var(--accent);color:#111a12;border-color:var(--accent)}
+body.wide-mode .game{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,1fr) auto;min-height:0}
+body.wide-mode .kit-panel{padding:8px 12px}
+body.wide-mode .kit{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:minmax(64px,1fr);min-height:64px;gap:0;margin:5px 0}
+body.wide-mode .kit.pads .drum{min-width:0;border-radius:7px}
+body.wide-mode .kit.pads .drum b{font-size:clamp(10px,1.5vw,15px);overflow-wrap:anywhere}
+body.wide-mode .kit.pads .drum small{font-size:10px}
+body.wide-mode .chart{touch-action:none;user-select:none;-webkit-user-select:none}
+body.wide-mode .lane-labels span{font-size:12px}
+@media(pointer:coarse){
+ body.wide-mode .kit.pads .drum small{display:none}
+ body.wide-mode #kit.kick-assisted button[data-lane="5"] small{display:block;font-size:9px}
+ body.wide-mode #kit.kick-assisted button[data-lane="5"] small::after{content:"AUTO"}
+ body.wide-mode #kit.kick-assisted button[data-lane="5"] small{font-size:0}
+ body.wide-mode #kit.kick-assisted button[data-lane="5"] small::after{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ body.wide-mode main{height:100dvh;min-height:0;padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ body.wide-mode .game{grid-template-rows:minmax(85px,1fr) auto;gap:4px;min-height:0}
+ body.wide-mode .stage,body.wide-mode .kit-panel{padding:5px 7px;border-radius:9px}
+ body.wide-mode .stage{min-height:0}
+ body.wide-mode .chart{min-height:0}
+ body.wide-mode .kit{min-height:50px;grid-template-rows:minmax(50px,1fr);margin:3px 0}
+ body.wide-mode .kit-top .eyebrow,body.wide-mode .kit-top h3{display:none}
+ body.wide-mode .kit-top{justify-content:flex-end}
+ body.wide-mode .kit-foot{line-height:1.2;font-size:12px}
+ body.wide-mode .kit.pads .drum b{font-size:clamp(10px,1.65vw,15px)}
+ body.wide-mode.playing header,body.wide-mode.playing .track,body.wide-mode.playing footer,body.wide-mode.playing .kit-top{display:none}
+ body.wide-mode.playing #mobile-stop{display:block;padding:6px 12px;font-size:13px;min-height:32px}
+ body.wide-mode.playing .hud{gap:12px}
+ body.wide-mode.playing .kit{grid-template-rows:minmax(64px,13dvh);min-height:64px}
+ body.wide-mode.playing .lane-labels span{padding:2px 0}
+ body.wide-mode.playing .progress{margin-top:3px}
+}
+@media(orientation:portrait) and (max-width:700px){
+ body.wide-mode .game{grid-template-rows:minmax(210px,38dvh) auto}
+ body.wide-mode .kit{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(60px,1fr));gap:5px;min-height:125px}
+ body.wide-mode .kit.pads .drum b{font-size:12px}
+ body.wide-mode .chart{min-height:0}
+}
+
+
+
+/* The canvas and both pad banks use exactly the same ten grid rows. */
+body.horizontal-mode .game{display:grid;grid-template-columns:minmax(64px,12%) minmax(0,1fr) minmax(64px,12%);grid-template-rows:auto auto repeat(10,minmax(25px,1fr)) 4px auto;column-gap:5px;row-gap:0;min-height:350px}
+body.horizontal-mode .stage,body.horizontal-mode .kit-panel,body.horizontal-mode .kit{display:contents}
+body.horizontal-mode .kit-top{grid-column:1 / 4;grid-row:1;padding:3px 0 5px}
+body.horizontal-mode .hud{grid-column:1 / 4;grid-row:2;padding:0 4px 6px}
+body.horizontal-mode .chart{grid-column:2;grid-row:3 / 13;min-height:0;border:0;border-radius:4px;touch-action:none}
+body.horizontal-mode .progress{grid-column:2;grid-row:13;margin:0;height:4px}
+body.horizontal-mode .lane-labels{display:none}
+body.horizontal-mode .kit-foot{grid-column:1 / 4;grid-row:14;padding-top:4px}
+body.horizontal-mode .kit.pads .drum{min-width:0;min-height:0;width:100%;height:100%;grid-column:var(--pad-col);grid-row:var(--pad-row);border-radius:5px;box-shadow:none;flex-direction:row;gap:4px;margin:0;white-space:nowrap}
+body.horizontal-mode .kit.pads .drum b{font-size:clamp(10px,1.05vw,16px);overflow:hidden;text-overflow:ellipsis}
+body.horizontal-mode .kit.pads .drum small{font-size:10px}
+@media(pointer:coarse){body.horizontal-mode .kit .drum small{display:none}}
+@media(orientation:landscape) and (max-height:570px){
+ body.horizontal-mode main{height:100dvh;min-height:0;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:4px}
+ body.horizontal-mode .game{grid-template-columns:minmax(64px,14%) minmax(0,1fr) minmax(64px,14%);grid-template-rows:auto auto repeat(10,minmax(19px,1fr)) 4px auto;min-height:0;column-gap:4px}
+ body.horizontal-mode .kit-top h3,body.horizontal-mode .kit-top .eyebrow{display:none}
+ body.horizontal-mode .kit-top{justify-content:flex-end}
+ body.horizontal-mode .kit-top select,body.wide-mode .kit-top select{padding:5px 8px;font-size:12px}
+ body.horizontal-mode .kit .drum b{font-size:clamp(10px,1.4vw,14px)}
+ body.horizontal-mode .kit .drum small{display:none}
+ body.horizontal-mode.playing header,body.horizontal-mode.playing .track,body.horizontal-mode.playing footer,body.horizontal-mode.playing .kit-top{display:none}
+ body.horizontal-mode.playing #mobile-stop{display:block;padding:5px 10px;font-size:12px}
+ body.horizontal-mode.playing .game{grid-template-rows:0 auto repeat(10,minmax(19px,1fr)) 4px auto}
+}
+@media(orientation:portrait) and (max-width:700px){
+ body.horizontal-mode .game{grid-template-columns:minmax(54px,19%) minmax(0,1fr) minmax(54px,19%);grid-template-rows:auto auto repeat(10,minmax(44px,1fr)) 4px auto;min-height:0;column-gap:3px}
+ body.horizontal-mode .kit-top{flex-wrap:wrap}
+ body.horizontal-mode .kit .drum b{font-size:10px;white-space:normal;text-align:center}
+ body.horizontal-mode .kit .drum small{display:none}
+ body.horizontal-mode .hud strong{font-size:20px}
+}
+
+/* Show the actual instrument only while playing or deliberately using Free Play. */
+body:not(.playing):not(.free-playing) .game{display:none}
+main>.kit-top{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 16px;justify-content:space-between;flex-wrap:wrap}
+main>.kit-top h3{font-size:16px;display:block!important}
+main>.kit-top .kit-actions{flex:1;justify-content:flex-end;flex-wrap:wrap}
+#result{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}
+#result[hidden]{display:none}
+#result p{margin-top:8px;color:var(--mid)}
+body.playing header,body.playing .track,body.playing footer,body.playing main>.kit-top,body.playing #result{display:none}
+body.playing main{height:100dvh;min-height:0;max-width:none;gap:4px;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+body.playing .game{min-height:0}
+body.playing #mobile-stop{display:block;min-height:31px;padding:5px 12px;font-size:13px}
+body.playing .stage,body.playing .kit{min-height:0}
+body.playing .chart{min-height:0}
+body.horizontal-mode .game{grid-template-rows:0 auto repeat(10,minmax(19px,1fr)) 4px auto}
+#kit.pedal-assisted button[data-lane="2"]{opacity:.65}
+#kit.pedal-assisted button[data-lane="2"] small::after{content:" · AUTO"}
+@media(orientation:portrait) and (max-width:700px){
+ main>.kit-top .kit-actions{justify-content:flex-start}
+ body.playing:not(.horizontal-mode):not(.wide-mode) .game{grid-template-rows:minmax(160px,1fr) minmax(200px,42dvh)}
+ body.playing.wide-mode .game{grid-template-rows:minmax(170px,1fr) auto}
+ body.playing.horizontal-mode .game{grid-template-rows:0 auto repeat(10,minmax(25px,1fr)) 4px auto}
+}
+@media(orientation:landscape) and (max-height:570px){
+ main>.kit-top{padding:5px 10px}
+ main>.kit-top h3{font-size:13px}
+ main>.kit-top .kit-actions select,main>.kit-top .kit-actions button{font-size:12px;padding:5px 8px}
+}
+
+/* Prevent selection, callouts and double-tap zoom while drumming. */
+.game,.game *{
+ -webkit-user-select:none;
+ user-select:none;
+ -webkit-touch-callout:none;
+ -webkit-tap-highlight-color:transparent;
+}
+.game,.game .drum,.game canvas,.game .chart{touch-action:none}
+body.playing,body.playing main{touch-action:none;overscroll-behavior:none}
+.game #mobile-stop{touch-action:manipulation}
+
+/* Give thumbs more surface without shrinking the full chart excessively. */
+@media(pointer:coarse){
+ body.horizontal-mode .game{grid-template-columns:minmax(70px,16%) minmax(0,1fr) minmax(70px,16%)}
+ body.wide-mode.playing .kit{grid-template-rows:minmax(78px,15dvh);min-height:78px}
+}
+@media(pointer:coarse) and (orientation:portrait) and (max-width:700px){
+ body.horizontal-mode .game{grid-template-columns:minmax(58px,20%) minmax(0,1fr) minmax(58px,20%)}
+ body.wide-mode.playing .kit{grid-template-rows:repeat(2,minmax(72px,1fr));min-height:149px}
+}
+
+/* Auto instruments remain identifiable but don't compete with manual notes. */
+#auto-pedal[aria-pressed="true"]{background:#eef2ff;color:#10131a;border-color:#eef2ff}
+#auto-pedal[aria-pressed="true"]:disabled{opacity:1}
+body.playing #kit.kick-assisted button[data-lane="5"],
+body.playing #kit.pedal-assisted button[data-lane="2"]{
+ opacity:1;background:color-mix(in srgb,var(--c) 23%,#141a24)!important;
+ border-color:color-mix(in srgb,var(--c) 30%,#141a24)!important;
+ color:#b3bbc9!important;box-shadow:none;filter:none
+}
+body.playing #kit.kick-assisted button[data-lane="5"].hit,
+body.playing #kit.pedal-assisted button[data-lane="2"].hit{
+ filter:brightness(1.08);box-shadow:none
+}
+body.playing #kit.kick-assisted button[data-lane="5"] b,
+body.playing #kit.pedal-assisted button[data-lane="2"] b{color:#a5afbf!important}
+body.playing #kit.kick-assisted button[data-lane="5"] b::after,
+body.playing #kit.pedal-assisted button[data-lane="2"] b::after{content:" · AUTO";font-size:.72em}
+body.playing #kit.kick-assisted button[data-lane="5"] small,
+body.playing #kit.pedal-assisted button[data-lane="2"] small{display:none}
+body:not(.playing) #kit.kick-assisted button[data-lane="5"],
+body:not(.playing) #kit.pedal-assisted button[data-lane="2"]{opacity:1}
+body:not(.playing) #kit.kick-assisted button[data-lane="5"] small::after,
+body:not(.playing) #kit.pedal-assisted button[data-lane="2"] small::after{content:none}
+body.playing .lane-labels.kick-assisted span:nth-child(6),
+body.playing .lane-labels.pedal-assisted span:nth-child(3){opacity:.35}
+@media(orientation:landscape) and (max-height:570px){#auto-pedal{font-size:11px;padding:5px 6px;white-space:nowrap}}
+
+/* Compact side pads, with the existing invisible chart-edge touch area. */
+body.horizontal-mode .game{
+ grid-template-columns:clamp(60px,10%,92px) minmax(0,1fr) clamp(60px,10%,92px);
+}
+body.horizontal-mode .kit.pads .drum{padding:2px 4px;gap:3px}
+body.horizontal-mode .kit.pads .drum b{font-size:clamp(12px,1.4vw,16px);text-overflow:clip}
+@media(orientation:portrait) and (max-width:700px){
+ body.horizontal-mode .game{grid-template-columns:clamp(52px,15%,68px) minmax(0,1fr) clamp(52px,15%,68px)}
+}
+
+/* Horizontal lanes double as touch controls; no separate bank required. */
+body.horizontal-mode .game{grid-template-columns:0 minmax(0,1fr) 0;column-gap:0}
+body.horizontal-mode .kit.pads .drum{display:none}
+body.horizontal-mode.free-playing #overlay{display:none}
+
+/* Both orientations use the chart itself as the instrument. */
+body.wide-mode .game,
+body.wide-mode.playing .game{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+body.wide-mode .kit,body.wide-mode .lane-labels{display:none}
+body.wide-mode .kit-panel{padding:4px 8px;min-height:0}
+body.wide-mode .kit-foot{padding:0}
+body.free-playing #overlay{display:none}
+
+/* Keyboard quick reference: visible before play and hidden during play. */
+#keyboard-guide{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 16px}
+#keyboard-guide summary{font-size:15px;font-weight:750;cursor:pointer}
+#keyboard-guide p{font-size:14px;color:var(--mid);margin:10px 0 12px;line-height:1.5}
+#keyboard-guide-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+#keyboard-guide-list>div{border:1px solid var(--line);border-top:3px solid var(--lane-color);border-radius:7px;background:#202734;padding:7px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+#keyboard-guide-list kbd{font-family:inherit;font-size:16px;font-weight:800;background:var(--lane-color);color:#10131a;border-radius:5px;padding:4px 8px;min-width:28px}
+#keyboard-guide-list span{font-size:12px;color:#d7deea}
+body.playing #keyboard-guide,body.free-playing #keyboard-guide{display:none}
