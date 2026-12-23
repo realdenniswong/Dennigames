@@ -1,5 +1,5 @@
 // Bump this version whenever a game or other cached file changes.
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v6";
 const CACHE_PREFIX = `dennis-mini-games:${self.registration.scope}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const APP_FILES = [
@@ -36,6 +36,14 @@ const APP_FILES = [
   "games/in-and-out/styles.css",
   "games/in-and-out/game.js",
   "games/simon-said/index.html",
+  "games/dtx-web/dist/index.html",
+  "games/dtx-web/dist/style-v20.css",
+  "games/dtx-web/dist/game-v20.js",
+  "games/dtx-web/dist/parser-v20.js",
+  "games/dtx-web/dist/touch-v20.js",
+  "games/dtx-web/dist/THIRD_PARTY_LICENSE.txt",
+  "games/dtx-web/dist/songs/quiet-horizon-chart.js",
+  "games/dtx-web/dist/songs/quiet-horizon.zip",
 ];
 const APP_URLS = APP_FILES.map((file) => new URL(file, self.registration.scope).href);
 const APP_URL_SET = new Set(APP_URLS);

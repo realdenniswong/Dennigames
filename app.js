@@ -1,5 +1,11 @@
 const games = [
   {
+    title: "DTX Web — Pulse Kit",
+    meta: "Drum rhythm · touch or keyboard",
+    icon: "DT",
+    url: "games/dtx-web/dist/index.html",
+  },
+  {
     title: "Minesweeper",
     meta: "Easy, medium, hard",
     icon: "M",

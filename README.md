@@ -4,6 +4,8 @@ An HTML5 mini-game library that runs as static files. No server is required for 
 
 ## Games
 
+- DTX Web — Pulse Kit, a drum rhythm game with touch and keyboard controls, an original demo, and DTX ZIP imports.
+
 - Minesweeper with easy, medium, and hard board sizes, plus autosave and progress loading
 - Sudoku with timer, notes mode, automatic removal of matching notes in the same row, column, and 3×3 box, completed numbers grayed out on the number pad, undo/redo, highlighting, autosave, and progress loading
 - Flappy Bird with touch-friendly controls
@@ -55,6 +57,7 @@ The project is organized like a small game portal:
 - `games/flappy/`: Flappy Bird game bundle
 - `games/snake/`: Snake game bundle
 - `games/math-sprint/`, `games/word-color/`, `games/cowboy-duel/`, `games/simon-said/`: standalone brain game pages
+- `games/dtx-web/`: TypeScript source and playable static build in `dist/`.
 - `games/in-and-out/`: house-counting memory game bundle
 - `games/brain/`: shared brain-game engine and legacy combined page
 
