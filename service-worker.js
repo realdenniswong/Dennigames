@@ -1,5 +1,5 @@
 // Bump this version whenever a game or other cached file changes.
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const CACHE_PREFIX = `dennis-mini-games:${self.registration.scope}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const APP_FILES = [
@@ -44,6 +44,32 @@ const APP_FILES = [
   "games/dtx-web/dist/THIRD_PARTY_LICENSE.txt",
   "games/dtx-web/dist/songs/quiet-horizon-chart.js",
   "games/dtx-web/dist/songs/quiet-horizon.zip",
+  "games/lf2-web/favicon-32.png",
+  "games/lf2-web/favicon.ico",
+  "games/lf2-web/icon.svg",
+  "games/lf2-web/index.html",
+  "games/lf2-web/installer-store.js",
+  "games/lf2-web/licenses/CONTENTS.txt",
+  "games/lf2-web/licenses/LICENSE-OpenLF2.txt",
+  "games/lf2-web/licenses/LICENSE-bzip2.txt",
+  "games/lf2-web/licenses/LICENSE-ffmpeg-notes.txt",
+  "games/lf2-web/licenses/LICENSE-ffmpeg.txt",
+  "games/lf2-web/licenses/LICENSE-freetype.txt",
+  "games/lf2-web/licenses/LICENSE-lua.txt",
+  "games/lf2-web/licenses/LICENSE-sdl3-ttf.txt",
+  "games/lf2-web/licenses/LICENSE-sdl3.txt",
+  "games/lf2-web/licenses/LICENSE-zlib.txt",
+  "games/lf2-web/licenses/THIRD-PARTY-NOTICES.md",
+  "games/lf2-web/openlf2.data",
+  "games/lf2-web/openlf2.js",
+  "games/lf2-web/openlf2.wasm",
+  "games/lf2-web/touch-controls/championship.lua",
+  "games/lf2-web/touch-controls/gamepad.lua",
+  "games/lf2-web/touch-controls/package.manifest",
+  "games/lf2-web/touch-controls/picker.lua",
+  "games/lf2-web/touch-controls/selection.lua",
+  "games/lf2-web/web-controller/controls.lua",
+  "games/lf2-web/web-controller/package.manifest",
 ];
 const APP_URLS = APP_FILES.map((file) => new URL(file, self.registration.scope).href);
 const APP_URL_SET = new Set(APP_URLS);
