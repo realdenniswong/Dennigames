@@ -40,6 +40,8 @@
       left: 50%;
       transform: translate(-50%, -50%);
       width: min(22rem, calc(100% - 2rem));
+      max-height: calc(100% - 1rem);
+      overflow-y: auto;
       text-align: center;
     }
     .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
@@ -65,17 +67,18 @@
   <canvas id="canvas" width="794" height="550" tabindex="0" draggable="false" aria-label="OpenLF2 game canvas"></canvas>
   <div id="launcher">
     <h1>OpenLF2 Web</h1>
-    <p>Choose a Little Fighter 2 v2.0a installer from your device to play.</p>
+    <p>Choose a Little Fighter 2 v2.0a installer (.exe) or a ZIP containing it.</p>
     <div class="controls">
       <button id="start" type="button" disabled>Start game</button>
       <button id="choose" type="button">Choose installer</button>
-      <input id="installer" type="file" accept=".exe,application/octet-stream" aria-label="LF2 v2.0a installer" hidden>
+      <input id="installer" type="file" accept=".exe,.zip,application/zip,application/octet-stream" aria-label="LF2 v2.0a installer" hidden>
     </div>
     <p><a href="../../index.html">Library</a></p>
     <p id="status" role="status">Loading…</p>
   </div>
 </main>
 <script src="installer-store.js"></script>
+<script src="installer.js"></script>
 <script>
   const installer = document.getElementById('installer');
   const launcher = document.getElementById('launcher');
@@ -158,12 +161,12 @@
     started = true;
     update();
     try {
+      status.textContent = 'Checking installer…';
+      const bytes = await readInstaller(file);
       status.textContent = 'Loading game…';
-      if (![29586263, 31904750].includes(file.size)) throw new Error('Choose an LF2 v2.0a installer.');
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      if (saveSelection) {
+      if (saveSelection && crypto.subtle) {
         try {
-          await installerStore.save(file);
+          await installerStore.save(new Blob([bytes]));
         } catch (error) {
           message('Could not save installer in browser storage: ' + error);
         }

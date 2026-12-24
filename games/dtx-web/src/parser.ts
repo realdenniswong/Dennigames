@@ -41,7 +41,14 @@ export function parseDTX(text:string,path='chart.dtx'):Chart{
  }
  return {title,artist,bpm,notes,backing,samples,volume,duration:Math.max(1,seconds+2),path};
 }
-export async function unzip(input:ArrayBuffer|Blob):Promise<Map<string,Uint8Array>>{
+function chartEntry(name: string) {
+ return /\.(dtx|wav|mp3|ogg|m4a|aac|flac|opus)$/i.test(name);
+}
+
+export async function unzip(
+ input: ArrayBuffer | Blob,
+ include: (name: string, size: number) => boolean = chartEntry
+): Promise<Map<string, Uint8Array>> {
  const blob=input instanceof Blob?input:new Blob([input]),files=new Map<string,Uint8Array>();let total=0;
  // Read the central directory and only the relevant compressed files. Never load video into memory.
  const tail=new DataView(await blob.slice(Math.max(0,blob.size-65557)).arrayBuffer());let end=-1;
@@ -56,7 +63,7 @@ export async function unzip(input:ArrayBuffer|Blob):Promise<Map<string,Uint8Arra
   const flags=d.getUint16(pos+8,true),method=d.getUint16(pos+10,true),size=d.getUint32(pos+20,true),expanded=d.getUint32(pos+24,true),nl=d.getUint16(pos+28,true),xl=d.getUint16(pos+30,true),cl=d.getUint16(pos+32,true),off=d.getUint32(pos+42,true);
   const name=decodeText(b.slice(pos+46,pos+46+nl)).replace(/\\/g,'/');pos+=46+nl+xl+cl;
   if(name.endsWith('/')||name.startsWith('__MACOSX/')||name.split('/').includes('..'))continue;
-  if(!/\.(dtx|wav|mp3|ogg|m4a|aac|flac|opus)$/i.test(name))continue;
+  if(!include(name,expanded))continue;
   total+=expanded;if(total>240*1024*1024)throw Error('Chart and audio files exceed the 240 MB mobile memory limit.');
   if(flags&1)throw Error('Encrypted ZIP archives are unsupported.');
   const head=new DataView(await blob.slice(off,off+30).arrayBuffer());
@@ -64,8 +71,27 @@ export async function unzip(input:ArrayBuffer|Blob):Promise<Map<string,Uint8Arra
   const start=off+30+head.getUint16(26,true)+head.getUint16(28,true);
   if(start+size>blob.size)throw Error('ZIP entry is truncated.');
   const data=blob.slice(start,start+size);
-  if(method===0)files.set(name,new Uint8Array(await data.arrayBuffer()));
-  else if(method===8){const stream=data.stream().pipeThrough(new DecompressionStream('deflate-raw'));const bytes=new Uint8Array(await new Response(stream).arrayBuffer());if(bytes.length!==expanded)throw Error('ZIP entry size mismatch.');files.set(name,bytes)}
+  if(method===0) {
+   if(size!==expanded)throw Error('ZIP entry size mismatch.');
+   files.set(name,new Uint8Array(await data.arrayBuffer()));
+  }
+  else if(method===8) {
+   const reader = data.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+   const bytes = new Uint8Array(expanded);
+   let offset = 0;
+   while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (offset + value.length > expanded) {
+     await reader.cancel();
+     throw Error('ZIP entry size mismatch.');
+    }
+    bytes.set(value, offset);
+    offset += value.length;
+   }
+   if (offset !== expanded) throw Error('ZIP entry size mismatch.');
+   files.set(name, bytes);
+  }
   else throw Error('Unsupported ZIP compression.');
  }
  return files;

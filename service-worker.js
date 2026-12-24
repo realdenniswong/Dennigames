@@ -1,5 +1,5 @@
 // Bump this version whenever a game or other cached file changes.
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v8";
 const CACHE_PREFIX = `dennis-mini-games:${self.registration.scope}:`;
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const APP_FILES = [
@@ -49,6 +49,7 @@ const APP_FILES = [
   "games/lf2-web/icon.svg",
   "games/lf2-web/index.html",
   "games/lf2-web/installer-store.js",
+  "games/lf2-web/installer.js",
   "games/lf2-web/licenses/CONTENTS.txt",
   "games/lf2-web/licenses/LICENSE-OpenLF2.txt",
   "games/lf2-web/licenses/LICENSE-bzip2.txt",
