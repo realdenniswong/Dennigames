@@ -1,8 +1,0 @@
-id=touch-controls
-version=1
-api=1
-requires=base@1
-module=picker|picker.lua
-extend=base/ui/character_select|selection.lua
-extend=base/ui/championship|championship.lua
-extend=base/ui/touch_gamepad|gamepad.lua
