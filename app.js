@@ -9,7 +9,7 @@ const games = [
     title: "OpenLF2 Web",
     meta: "Fighting · requires an LF2 v2.0a installer",
     icon: "LF",
-    url: "games/lf2-web/index.html",
+    url: "Web%20LF2/index.html",
   },
   {
     title: "Minesweeper",
