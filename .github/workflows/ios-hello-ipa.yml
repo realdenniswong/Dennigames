@@ -1,0 +1,56 @@
+name: Build unsigned SwiftUI Hello World IPA
+on:
+  push:
+    branches: [ios-hello-ipa-experiment]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build for physical iPhone using Xcode
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcodebuild -project ios-hello/HelloWorld.xcodeproj -target HelloWorld -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" "SYMROOT=$RUNNER_TEMP/hello-build" build
+      - name: Verify native executable and package unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/hello-build/Release-iphoneos/HelloWorld.app"
+          BIN="$APP/HelloWorld"
+          test -f "$BIN"
+          test -f "$APP/Info.plist"
+          file "$BIN"
+          test "$(lipo -archs "$BIN")" = arm64
+          xcrun vtool -show-build "$BIN" | tee "$RUNNER_TEMP/platform.txt"
+          grep -Eq 'platform IOS$' "$RUNNER_TEMP/platform.txt"
+          if codesign -d "$BIN" >/dev/null 2>&1; then
+            codesign --remove-signature "$BIN"
+          fi
+          rm -rf "$APP/_CodeSignature"
+          test ! -e "$APP/embedded.mobileprovision"
+          if codesign -d "$BIN" >/dev/null 2>&1; then
+            echo "Unexpected signature"; exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" "$GITHUB_WORKSPACE/dist"
+          ditto "$APP" "$RUNNER_TEMP/ipa/Payload/HelloWorld.app"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/dist/HelloWorld-unsigned.ipa" Payload)
+          unzip -t "$GITHUB_WORKSPACE/dist/HelloWorld-unsigned.ipa"
+          shasum -a 256 "$GITHUB_WORKSPACE/dist/HelloWorld-unsigned.ipa" | tee "$GITHUB_WORKSPACE/dist/SHA256.txt"
+      - name: Upload real unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HelloWorld-unsigned-IPA
+          path: |
+            dist/HelloWorld-unsigned.ipa
+            dist/SHA256.txt
+          if-no-files-found: error
+          retention-days: 14
