@@ -1,0 +1,51 @@
+name: Sync DTX Web
+
+# Copies the latest DTX-Web repository into "games/dtx-web/" in this repository.
+# Runs when this workflow file is pushed to main, and can be re-run manually
+# from the Actions tab whenever DTX-Web changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-dtx-web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-dtx-web
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy DTX-Web into games/dtx-web
+        run: |
+          # Preserve the bundled test-song ZIP if DTX-Web does not have it yet
+          # (it is a binary file, seeded into DTX-Web separately).
+          cp games/dtx-web/dist/songs/quiet-horizon.zip /tmp/quiet-horizon.zip 2>/dev/null || true
+          rm -rf /tmp/DTX-Web games/dtx-web
+          git clone --depth 1 https://github.com/realdenniswong/DTX-Web.git /tmp/DTX-Web
+          mkdir -p games/dtx-web
+          cp -a /tmp/DTX-Web/. games/dtx-web/
+          rm -rf games/dtx-web/.git games/dtx-web/.github games/dtx-web/index.html
+          if [ ! -f games/dtx-web/dist/songs/quiet-horizon.zip ] && [ -f /tmp/quiet-horizon.zip ]; then
+            mkdir -p games/dtx-web/dist/songs
+            cp /tmp/quiet-horizon.zip games/dtx-web/dist/songs/quiet-horizon.zip
+          fi
+
+      - name: Commit synced files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add games/dtx-web
+          if git diff --cached --quiet; then
+            echo "games/dtx-web is already up to date."
+            exit 0
+          fi
+          git commit -m "Sync DTX Web from DTX-Web"
+          git push
