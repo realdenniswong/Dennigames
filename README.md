@@ -58,7 +58,7 @@ The project is organized like a small game portal:
 - `games/flappy/`: Flappy Bird game bundle
 - `games/snake/`: Snake game bundle
 - `games/math-sprint/`, `games/word-color/`, `games/cowboy-duel/`, `games/simon-said/`: standalone brain game pages
-- `games/dtx-web/`: TypeScript source and playable static build in `dist/`.
+- `games/dtx-web/`: TypeScript source and playable static build in `dist/`, copied from the `DTX-Web` repository.
 - `Web LF2/`: OpenLF2 v1.2.0 WebAssembly build, touch and controller scripts, and [license notices](Web%20LF2/licenses/THIRD-PARTY-NOTICES.md), copied from the `LF2-Web` repository.
 - `games/in-and-out/`: house-counting memory game bundle
 - `games/brain/`: shared brain-game engine and legacy combined page
