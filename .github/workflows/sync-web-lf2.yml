@@ -1,0 +1,56 @@
+name: Sync Web LF2
+
+# Copies the latest LF2-Web repository into "Web LF2/" in this repository.
+# Runs when this workflow file is pushed to main, and can be re-run manually
+# from the Actions tab whenever LF2-Web changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-web-lf2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-web-lf2
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy LF2-Web into Web LF2
+        run: |
+          rm -rf /tmp/LF2-Web "Web LF2"
+          git clone --depth 1 https://github.com/realdenniswong/LF2-Web.git /tmp/LF2-Web
+          mkdir "Web LF2"
+          cp -a /tmp/LF2-Web/. "Web LF2/"
+          rm -rf "Web LF2/.git"
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("Web LF2/index.html")
+          s = p.read_text()
+          if "../offline.js" not in s:
+              s = s.replace(
+                  '<script src="openlf2.js"></script>',
+                  '<script src="openlf2.js"></script>\n<script src="../offline.js"></script>',
+                  1,
+              )
+              p.write_text(s)
+          PY
+
+      - name: Commit synced files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Web LF2"
+          if git diff --cached --quiet; then
+            echo "Web LF2 is already up to date."
+            exit 0
+          fi
+          git commit -m "Sync Web LF2 from LF2-Web"
+          git push
