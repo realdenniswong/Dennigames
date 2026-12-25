@@ -6,6 +6,12 @@ const games = [
     url: "games/dtx-web/dist/index.html",
   },
   {
+    title: "OpenLF2 Web",
+    meta: "Fighting · touch, keyboard or controller",
+    icon: "LF",
+    url: "Web%20LF2/index.html",
+  },
+  {
     title: "Minesweeper",
     meta: "Easy, medium, hard",
     icon: "M",
