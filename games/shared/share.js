@@ -28,7 +28,7 @@
   }
 
   function getShareUrl() {
-    const publicBaseUrl = "https://realdenniswong.github.io/minigames/";
+    const publicBaseUrl = "https://realdenniswong.github.io/Dennigames/";
     if (location.protocol !== "file:") return location.href;
 
     const marker = "/Dennis Minigames/";

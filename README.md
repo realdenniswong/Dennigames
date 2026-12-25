@@ -75,4 +75,4 @@ To add another game, create a new folder under `games/` and add it to the game l
 
 Whenever a cached file changes, bump `CACHE_VERSION` in `service-worker.js` before publishing. Each release downloads a complete new cache before replacing the previous version. Cache names include the app's scope so cleanup doesn't affect other sites on the same GitHub Pages origin.
 
-To verify a release, open it online until **Ready offline** appears, switch the browser to offline (or enable airplane mode), then reload the library and open every game. Test both the site root and a nested hosting path such as `/minigames/`, including links with version queries.
+To verify a release, open it online until **Ready offline** appears, switch the browser to offline (or enable airplane mode), then reload the library and open every game. Test both the site root and a nested hosting path such as `/Dennigames/`, including links with version queries.
