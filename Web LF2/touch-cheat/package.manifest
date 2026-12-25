@@ -1,0 +1,5 @@
+id=touch-cheat
+version=1
+api=1
+requires=base@1
+extend=base/ui/character_select|selection.lua
